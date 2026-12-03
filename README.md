@@ -11,7 +11,7 @@ programs write the same CSV files.
 
 | | |
 |---|---|
-| **Android** phone | **[⬇ TSS-3_Recorder.apk](https://github.com/covdetbaba/tss3-recorder-android/releases/latest/download/TSS-3_Recorder.apk)** (2.2 MB, version 1.1). [Installation instructions](#install). |
+| **Android** phone | **[⬇ TSS-3_Recorder.apk](https://github.com/covdetbaba/tss3-recorder-android/releases/latest/download/TSS-3_Recorder.apk)** (2.2 MB, version 1.2). [Installation instructions](#install). |
 | **Windows** PC | **[⬇ TSS-3_Suite_Setup.exe](https://github.com/covdetbaba/tss3-recorder-android/releases/latest/download/TSS-3_Suite_Setup.exe)** (47 MB, build 2026.11.22). [Installation instructions](#windows). |
 
 Both links always point to the most recent version. On a phone, open this page and tap the Android
@@ -180,12 +180,16 @@ Ascii data mode, which apply only to live streaming. The connection settings inc
 LE name filter `YL-TSS-` and empty allow and deny lists. The display settings consist of the
 default theme and no saved device names. Recordings are saved in `<your user folder>\TSS_logs`.
 The setup adds shortcuts to the Start menu and the desktop, and an entry in
-**Settings > Apps > Installed apps**, where the program can also be uninstalled. It does not modify the program files of an existing Yost Labs
-installation. The Yost Labs 3-Space Suite (Python) 2026.10.27 reads its settings from the same two
-folders (`%LOCALAPPDATA%\YostLabs\TSSv3_Suite\settings` and `%APPDATA%\YostLabs\TSSv3_Suite\settings`),
-so an existing installation of that suite also opens with the settings written by the setup. The
-previous settings remain in the backup folder `settings_backup_<date_time>` next to each settings
-folder.
+**Settings > Apps > Installed apps**, where the program can also be uninstalled. It does not modify
+the program files of an existing Yost Labs installation. That installation reads its settings from
+the same two folders (`%LOCALAPPDATA%\YostLabs\TSSv3_Suite\settings` and
+`%APPDATA%\YostLabs\TSSv3_Suite\settings`). The Yost Labs 3-Space Suite (Python) 2026.10.27 cannot
+read the file `log_settings.json` that the setup writes, because the file contains the Record on
+sensor setting. That suite therefore does not start while the file is present, and this build writes
+the setting again each time it closes. To start that suite, first delete `log_settings.json` in
+`%LOCALAPPDATA%\YostLabs\TSSv3_Suite\settings`. Its recording settings then return to their
+defaults. The previous settings remain in the backup folder `settings_backup_<date_time>` next to
+each settings folder.
 
 **Operation.** Switch the sensors on, press **Connect All Sensors**, and confirm that the banner of
 every sensor turns green. The banner of each connected sensor shows its battery level under its
@@ -202,8 +206,8 @@ The SHA-256 checksums of the release files are as follows.
 
 | File | SHA-256 |
 |---|---|
-| `TSS-3_Recorder.apk` 1.1 | `d913f0d2ad95cee37c9fb087518d9100833b2c0d924944c36d99e2e9ec4209fd` |
-| `TSS-3_Suite_Setup.exe` 2026.11.22 | `607788d4f9800ce45649e9eea2af6f9406f135857e22e3c2dd2b1fe265951431` |
+| `TSS-3_Recorder.apk` 1.2 | `d6f635c6080ef00bafa457f83e223dffed113c926a1db06298310db69109cdb6` |
+| `TSS-3_Suite_Setup.exe` 2026.11.22 | `233d5be55ca5744dc8c998821027c2181c1fbe0bc3b8cadef5b801722f7c1ae8` |
 
 ---
 
